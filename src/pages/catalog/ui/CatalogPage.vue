@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { BreedCard, useBreedsStore } from '@/entities/breed'
+import { FavoriteButton } from '@/features/toggle-favorite'
 import { AsyncStateWrapper, BaseButton } from '@/shared/ui'
 
 const store = useBreedsStore()
@@ -23,10 +24,12 @@ onMounted(async () => {
 <template>
   <div class="catalog-page">
     <div class="catalog-page__head">
-      <h1 class="catalog-page__title">Каталог порід собак</h1>
-      <p class="catalog-page__subtitle">
-        Дані отримуються з Dog API v2 через BreedRepository (загалом записів: {{ store.totalRecords }})
-      </p>
+      <div>
+        <h1 class="catalog-page__title">Каталог порід собак</h1>
+        <p class="catalog-page__subtitle">
+          Дані отримуються з Dog API v2 через BreedRepository (загалом записів: {{ store.totalRecords }})
+        </p>
+      </div>
     </div>
 
     <AsyncStateWrapper
@@ -35,14 +38,18 @@ onMounted(async () => {
       :is-empty="store.breeds.length === 0"
       @retry="store.fetchBreeds(page)"
     >
-      <div class="catalog-page__grid">
+      <TransitionGroup name="list" tag="div" class="catalog-page__grid">
         <BreedCard
           v-for="breed in store.breeds"
           :key="breed.id"
           :breed="breed"
           :group-name="getGroupName(breed.groupId)"
-        />
-      </div>
+        >
+          <template #favorite>
+            <FavoriteButton :breed-id="breed.id" />
+          </template>
+        </BreedCard>
+      </TransitionGroup>
 
       <div class="catalog-page__pagination">
         <BaseButton

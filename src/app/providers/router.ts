@@ -15,6 +15,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: 'Каталог порід — Pet Adoption', keepAlive: true },
   },
   {
+    path: '/favorites',
+    name: 'favorites',
+    component: () => import('@/pages/favorites').then((m) => m.FavoritesPage),
+    meta: { title: 'Обрані породи — Pet Adoption' },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/pages/not-found').then((m) => m.NotFoundPage),
