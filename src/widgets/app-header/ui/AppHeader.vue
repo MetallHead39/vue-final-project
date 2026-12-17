@@ -52,6 +52,9 @@ function closeMenu(): void {
         <RouterLink to="/favorites" class="app-header__link" @click="closeMenu">
           Обране ({{ breedsStore.favoritesCount }})
         </RouterLink>
+        <RouterLink to="/adoptions" class="app-header__link" @click="closeMenu">
+          Прихисток
+        </RouterLink>
       </nav>
     </div>
   </header>
