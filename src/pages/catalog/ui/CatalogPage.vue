@@ -1,11 +1,23 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { BreedCard, useBreedsStore } from '@/entities/breed'
+import { BreedFilterBar, useBreedFilters } from '@/features/breed-filters'
 import { FavoriteButton } from '@/features/toggle-favorite'
 import { AsyncStateWrapper, BaseButton } from '@/shared/ui'
 
+const router = useRouter()
 const store = useBreedsStore()
-const page = ref(1)
+
+const {
+  search,
+  selectedGroup,
+  hypoallergenicOnly,
+  sortBy,
+  page,
+  filteredAndSortedBreeds,
+  resetFilters,
+} = useBreedFilters(() => store.breeds)
 
 function getGroupName(groupId: string | null): string | undefined {
   if (!groupId) return undefined
@@ -32,21 +44,47 @@ onMounted(async () => {
       </div>
     </div>
 
+    <BreedFilterBar
+      v-model:search="search"
+      v-model:selected-group="selectedGroup"
+      v-model:hypoallergenic-only="hypoallergenicOnly"
+      v-model:sort-by="sortBy"
+      :groups="store.groups"
+      :found-count="filteredAndSortedBreeds.length"
+      @reset="resetFilters"
+    />
+
     <AsyncStateWrapper
       :loading="store.loading"
       :error="store.error"
-      :is-empty="store.breeds.length === 0"
+      :is-empty="filteredAndSortedBreeds.length === 0"
       @retry="store.fetchBreeds(page)"
     >
+      <template #empty-action>
+        <BaseButton variant="secondary" size="sm" @click="resetFilters">
+          Скинути фільтри
+        </BaseButton>
+      </template>
+
       <TransitionGroup name="list" tag="div" class="catalog-page__grid">
         <BreedCard
-          v-for="breed in store.breeds"
+          v-for="breed in filteredAndSortedBreeds"
           :key="breed.id"
           :breed="breed"
           :group-name="getGroupName(breed.groupId)"
+          @select="router.push(`/breeds/${$event}`)"
         >
           <template #favorite>
             <FavoriteButton :breed-id="breed.id" />
+          </template>
+          <template #footer>
+            <BaseButton
+              size="sm"
+              variant="secondary"
+              @click.stop="router.push(`/breeds/${breed.id}`)"
+            >
+              Детальніше →
+            </BaseButton>
           </template>
         </BreedCard>
       </TransitionGroup>
