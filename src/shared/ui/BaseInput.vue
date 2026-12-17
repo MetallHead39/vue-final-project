@@ -3,7 +3,7 @@ interface Props {
   modelValue: string
   label?: string
   placeholder?: string
-  type?: 'text' | 'search' | 'number' | 'tel'
+  type?: 'text' | 'search' | 'number' | 'tel' | 'email'
   error?: string
   id?: string
 }

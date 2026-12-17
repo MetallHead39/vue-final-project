@@ -47,7 +47,10 @@ const emit = defineEmits<{
 
   &__dialog {
     width: 100%;
-    max-width: 500px;
+    max-width: 540px;
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: $radius-lg;
@@ -78,6 +81,7 @@ const emit = defineEmits<{
 
   &__body {
     padding: 1.25rem;
+    overflow-y: auto;
   }
 
   &__footer {
