@@ -21,6 +21,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: 'Деталі породи — Pet Adoption' },
   },
   {
+    path: '/adoptions',
+    name: 'adoptions',
+    component: () => import('@/pages/adoptions').then((m) => m.AdoptionsPage),
+    meta: { title: 'Прихисток та заявки — Pet Adoption' },
+  },
+  {
     path: '/favorites',
     name: 'favorites',
     component: () => import('@/pages/favorites').then((m) => m.FavoritesPage),
